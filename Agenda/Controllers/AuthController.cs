@@ -32,7 +32,7 @@ public class AuthController : ControllerBase
 
     private string GenerateJwtToken(string email)
     {
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"] ?? "chave-super-secreta"));
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"] ?? "chave-super-hiper-master-secreta"));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var claims = new[]
@@ -42,8 +42,8 @@ public class AuthController : ControllerBase
         };
 
         var token = new JwtSecurityToken(
-            issuer: _config["Jwt:Issuer"],
-            audience: _config["Jwt:Issuer"],
+            issuer: _config["Jwt:Issuer"] ?? "agenda-api",
+            audience: _config["Jwt:Audience"] ?? "agenda-api-users",
             claims: claims,
             expires: DateTime.Now.AddHours(1),
             signingCredentials: creds
