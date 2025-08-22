@@ -1,10 +1,12 @@
 using Agenda.Domain.Commands;
 using Agenda.Domain.Queries;
 using Agenda.Handlers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Agenda.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ContatosController : ControllerBase
