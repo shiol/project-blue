@@ -1,5 +1,6 @@
 using Agenda.Data;
 using Agenda.Handlers;
+using Agenda.Infra.Messaging;
 using Agenda.Mappings;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -41,6 +42,7 @@ builder.Services.AddScoped<ContatoQueryHandler>();
 builder.Services.AddAutoMapper(typeof(ContatoProfile));
 builder.Services.AddFluentValidation(fv =>
     fv.RegisterValidatorsFromAssemblyContaining<Program>());
+builder.Services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
 
 var app = builder.Build();
 

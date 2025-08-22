@@ -1,7 +1,9 @@
 using Agenda.Data;
 using Agenda.Domain.Commands;
 using Agenda.Domain.Entities;
+using Agenda.Domain.Events;
 using Agenda.Domain.Queries;
+using Agenda.Infra.Messaging;
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,11 +13,13 @@ public class ContatoCommandHandler
 {
     private readonly AppDbContext _db;
     private readonly IMapper _mapper;
+    private readonly IMessagePublisher _publisher;
 
-    public ContatoCommandHandler(AppDbContext db, IMapper mapper)
+    public ContatoCommandHandler(AppDbContext db, IMapper mapper, IMessagePublisher publisher)
     {
         _db = db;
         _mapper = mapper;
+        _publisher = publisher;
     }
 
     public async Task<Contato> Handle(CreateContatoCommand cmd)
@@ -23,6 +27,10 @@ public class ContatoCommandHandler
         var contato = _mapper.Map<Contato>(cmd);
         _db.Contatos.Add(contato);
         await _db.SaveChangesAsync();
+
+        var @event = new ContatoCriadoEvent(contato.Id, contato.Nome, contato.Email, contato.Telefone, DateTime.UtcNow);
+        _publisher.Publish("contatos.criados", @event);
+
         return contato;
     }
 
