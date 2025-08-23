@@ -16,7 +16,7 @@ public class RabbitMqPublisher : IMessagePublisher, IDisposable
 
     public RabbitMqPublisher()
     {
-        var factory = new ConnectionFactory() { HostName = "localhost" };
+        var factory = new ConnectionFactory() { HostName = Environment.GetEnvironmentVariable("RabbitMq__HostName") ?? "localhost" };
         _connection = factory.CreateConnection();
         _channel = _connection.CreateModel();
     }
