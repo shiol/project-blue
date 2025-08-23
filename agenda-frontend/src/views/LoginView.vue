@@ -23,7 +23,6 @@ const login = async () => {
       senha: senha.value,
     });
 
-    // ⚠️ Ajuste aqui conforme a resposta real da sua API
     localStorage.setItem("token", data.token);
 
     router.push("/contatos");
