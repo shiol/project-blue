@@ -4,7 +4,7 @@ dotnet ef database update -p Agenda.Api -s Agenda.Api
 
 docker-compose up --build
 
-https://localhost:5130/swagger
+http://localhost:5130/swagger
 
 http://localhost:15672/#/queues
 
